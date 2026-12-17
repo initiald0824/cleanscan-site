@@ -1,37 +1,324 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>净扫（CleanScan）技术支持 / Support</title>
+  <title>CleanScan Help &amp; Support</title>
   <style>
-    :root { --bg: #f6f8fb; --card: #ffffff; --text: #182030; --muted: #5b667a; --accent: #1668ff; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    main { max-width: 780px; margin: 40px auto; padding: 36px 28px; background: var(--card); border-radius: 20px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06); }
-    h1 { font-size: 26px; margin: 0 0 8px; }
-    h2 { font-size: 18px; margin: 24px 0 8px; color: var(--accent); }
-    .muted { color: var(--muted); font-size: 14px; }
-    a { color: var(--accent); text-decoration: none; }
+    :root { --bg: #f6f8fb; --card: #ffffff; --text: #182030; --muted: #5b667a; --accent: #1668ff; --border: #e6ecf5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; padding: 24px 16px 48px; }
+    main { max-width: 840px; margin: 0 auto; padding: 34px 28px; background: var(--card); border-radius: 22px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06); }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .back { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .back:hover { text-decoration: underline; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn { appearance: none; border: 1px solid #d7e0ee; background: #fff; color: var(--muted); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    .muted { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
+    h2 { font-size: 18px; margin: 24px 0 10px; color: var(--accent); }
+    .faq-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; margin: 12px 0; }
+    .faq-item strong { display: block; margin-bottom: 5px; font-size: 15px; color: var(--text); }
+    .faq-item p { margin: 0; font-size: 14px; color: var(--muted); }
+    .contact { background: #eef4ff; border: 1px solid #d5e4ff; border-radius: 14px; padding: 16px 18px; margin-top: 22px; font-size: 14px; }
+    .warn { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 12px; padding: 12px 15px; font-size: 13.5px; margin-top: 14px; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    @media (max-width: 560px) { main { padding: 22px 18px; border-radius: 18px; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>净扫（CleanScan）帮助与支持</h1>
-    <p class="muted">极简纯本地离线文档扫描与 PDF 工具箱 · MatrixLoom</p>
+    <div class="topbar">
+      <a class="back" id="backLink" href="./index.html?lang=en">← Back to CleanScan</a>
+      <div class="lang-bar" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+        <button class="lang-btn" data-lang="de">Deutsch</button>
+        <button class="lang-btn" data-lang="fr">Français</button>
+        <button class="lang-btn" data-lang="es">Español</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+      </div>
+    </div>
 
-    <h2>常见问题（FAQ）</h2>
-    <p><strong>Q1：换手机或重装后如何恢复 Pro 终身买断？</strong><br />
-    请确保登录购买时的同一 Apple ID，打开净扫 → 右上角「设置」→ 点击「恢复购买」即可免费恢复终身权益。</p>
+    <h1 id="title">CleanScan Help &amp; Support</h1>
+    <p class="muted" id="lead">On-Device Offline Document Scanner &amp; PDF Toolbox · MatrixLoom</p>
 
-    <p><strong>Q2：为什么离线 OCR 和去阴影不需要联网？</strong><br />
-    净扫全部采用苹果系统原生端侧 Vision 与 Metal GPU 计算，即使开启飞行模式也能完整使用扫描、去阴影留红章、证件 1:1 拼版与中英文提字。</p>
+    <h2 id="faqHeading">Frequently Asked Questions</h2>
+    <div id="faqs">
+      <div class="faq-item">
+        <strong>1. How do I restore my Pro purchase on a new device?</strong>
+        <p>Sign in with the same Apple Account used for the original purchase, open CleanScan → Settings → tap "Restore Purchases". Both standard Pro and Early-Bird Pro one-time purchases restore automatically. Restoring Pro restores app features only and does not recover local documents from a previous device.</p>
+      </div>
+      <div class="faq-item">
+        <strong>2. Camera or Photos permission was denied — how do I fix it?</strong>
+        <p>Open iOS Settings → CleanScan and enable Camera or Photos. If you prefer not to grant Photos access, you can still import photos via the system picker or export scans through the iOS Share sheet to Files or Mail.</p>
+      </div>
+      <div class="faq-item">
+        <strong>3. How does offline OCR work without internet?</strong>
+        <p>CleanScan uses Apple Vision directly on your device according to the OCR languages supported by your iOS version. No document images or recognized text are uploaded to any server, so OCR works even in Airplane Mode.</p>
+      </div>
+      <div class="faq-item">
+        <strong>4. What if a PDF cannot be compressed below my target size?</strong>
+        <p>CleanScan measures target sizes in decimal MB (1 MB = 1,000,000 bytes) to match web upload portals. If a multi-page or image-heavy PDF still exceeds the limit at the lowest readable quality, CleanScan shows the exact resulting file size and lets you raise the target limit, split the PDF into smaller files, or export as-is.</p>
+      </div>
+      <div class="faq-item">
+        <strong>5. How do I print US Letter or A4 ID layouts at 1:1 scale?</strong>
+        <p>Select US Letter or A4 before exporting your Print-Ready PDF, then send it via AirPrint or Files and choose "Actual Size" / "100% Scale" (disable "Scale to Fit") in your printer dialog. Final physical dimensions also depend on your printer driver's margin and scaling settings.</p>
+      </div>
+      <div class="faq-item">
+        <strong>6. How does Document Privacy Lock work?</strong>
+        <p>Locked documents require Face ID, Touch ID, or your device passcode before opening, searching text, reading via PDF Tools, or deleting, and automatically re-lock when CleanScan moves to the background.</p>
+      </div>
+    </div>
 
-    <p><strong>Q3：打印身份证 1:1 A4 拼版时如何确保严格 1:1 尺寸？</strong><br />
-    使用「导出 1:1 标准 A4 PDF」发送至电脑或 AirPrint 打印机，在打印设置中选择「实际大小 / 缩放 100%」，即可得到标准 85.6 × 54.0 mm 真实 1:1 复印件。</p>
+    <div class="contact">
+      <strong id="contactTitle">Contact Private Support</strong>
+      <p id="contactBody" style="margin: 6px 0 0;">Email <a href="mailto:support@matrixloom.com">support@matrixloom.com</a> with your CleanScan version, iOS version, device model, and steps to reproduce. Typical response time: 24–48 hours.</p>
+      <div class="warn" id="privacyWarn"><strong>Privacy Reminder:</strong> Never attach real ID cards, passports, bank cards, or confidential contracts when emailing support. Use sample pages or describe the issue in plain text.</div>
+    </div>
 
-    <h2>联系开发者 / Contact Support</h2>
-    <p>反馈建议或使用问题请发邮件至：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a>（通常 24 小时内回复）。</p>
-    <p>隐私政策 / Privacy Policy：<a href="./privacy.html">点击查看</a></p>
+    <footer>
+      <span><a id="privacyLink" href="./privacy.html?lang=en">Privacy Policy</a> · <a id="storeLink" href="https://apps.apple.com/app/id6843880850" target="_blank" rel="noopener">App Store</a></span>
+      <span>© 2026 MatrixLoom · <a href="mailto:support@matrixloom.com">support@matrixloom.com</a></span>
+    </footer>
   </main>
+
+  <script>
+    const I18N = {
+      "en": {
+        htmlLang: "en",
+        docTitle: "CleanScan Help & Support",
+        back: "← Back to CleanScan",
+        title: "CleanScan Help & Support",
+        lead: "On-Device Offline Document Scanner & PDF Toolbox · MatrixLoom",
+        faqHeading: "Frequently Asked Questions",
+        faqs: [
+          { q: "1. How do I restore my Pro purchase on a new device?", a: "Sign in with the same Apple Account used for the original purchase, open CleanScan → Settings → tap \"Restore Purchases\". Both standard Pro and Early-Bird Pro one-time purchases restore automatically. Restoring Pro restores app features only and does not recover local documents from a previous device." },
+          { q: "2. Camera or Photos permission was denied — how do I fix it?", a: "Open iOS Settings → CleanScan and enable Camera or Photos. If you prefer not to grant Photos access, you can still import photos via the system picker or export scans through the iOS Share sheet to Files or Mail." },
+          { q: "3. How does offline OCR work without internet?", a: "CleanScan uses Apple Vision directly on your device according to the OCR languages supported by your iOS version. No document images or recognized text are uploaded to any server, so OCR works even in Airplane Mode." },
+          { q: "4. What if a PDF cannot be compressed below my target size?", a: "CleanScan measures target sizes in decimal MB (1 MB = 1,000,000 bytes) to match web upload portals. If a multi-page or image-heavy PDF still exceeds the limit at the lowest readable quality, CleanScan shows the exact resulting file size and lets you raise the target limit, split the PDF into smaller files, or export as-is." },
+          { q: "5. How do I print US Letter or A4 ID layouts at 1:1 scale?", a: "Select US Letter or A4 before exporting your Print-Ready PDF, then send it via AirPrint or Files and choose \"Actual Size\" / \"100% Scale\" (disable \"Scale to Fit\") in your printer dialog. Final physical dimensions also depend on your printer driver's margin and scaling settings." },
+          { q: "6. How does Document Privacy Lock work?", a: "Locked documents require Face ID, Touch ID, or your device passcode before opening, searching text, reading via PDF Tools, or deleting, and automatically re-lock when CleanScan moves to the background." }
+        ],
+        contactTitle: "Contact Private Support",
+        contactBody: 'Email <a href="mailto:support@matrixloom.com">support@matrixloom.com</a> with your CleanScan version, iOS version, device model, and steps to reproduce. Typical response time: 24–48 hours.',
+        privacyWarn: "<strong>Privacy Reminder:</strong> Never attach real ID cards, passports, bank cards, or confidential contracts when emailing support. Use sample pages or describe the issue in plain text.",
+        privacy: "Privacy Policy",
+        store: "App Store"
+      },
+      "ja": {
+        htmlLang: "ja",
+        docTitle: "CleanScan サポート・FAQ",
+        back: "← CleanScan トップへ戻る",
+        title: "CleanScan サポート・よくある質問",
+        lead: "完全端末内オフライン書類スキャナー＆PDFツールボックス · MatrixLoom",
+        faqHeading: "よくある質問（FAQ）",
+        faqs: [
+          { q: "1. 機種変更後にPro購入を復元するにはどうすればよいですか？", a: "購入時と同じApple Accountでサインインし、CleanScan →「設定」→「購入を復元」をタップしてください。標準Pro・早期Proともに自動復元されます。なお、復元されるのはPro機能のみであり、旧端末のローカル書類は復元されません。" },
+          { q: "2. カメラや写真のアクセス権限を拒否してしまった場合は？", a: "iOSの「設定」→「CleanScan」からカメラ・写真権限をオンにしてください。写真書き込み権限を許可しない場合でも、共有シートから「ファイル」やメールへ書き出せます。" },
+          { q: "3. なぜオフラインでもOCR文字認識が動くのですか？", a: "iOS標準のApple Visionを端末内で直接実行し、システムが対応する言語で文字認識を行うためです。画像やテキストは外部サーバーへ一切送信されず、機内モードでも利用できます。" },
+          { q: "4. PDFが目標サイズ以下まで圧縮できない場合はどうなりますか？", a: "Web提出基準に合わせ10進MB（1 MB = 1,000,000バイト）で計測します。ページ数や画像が多いPDFが最低限の可読画質でも上限を超える場合、正確なファイルサイズを表示し、上限の引き上げ・ページ分割・そのまま書き出しから選択できます。" },
+          { q: "5. A4やUS Letterの身分証レイアウトを実寸で印刷するには？", a: "用紙サイズ（A4またはUS Letter）を選んで印刷用PDFを書き出し、印刷ダイアログで「実際のサイズ / 100%」（用紙に合わせるをオフ）を指定してください。実際の印刷寸法はプリンター側の余白・倍率設定にも依存します。" },
+          { q: "6. 書類プライバシーロックはどのように機能しますか？", a: "ロックした書類は閲覧・全文検索・PDFツールでの読み込み・削除の際にFace ID / Touch ID / パスコード認証が必要になり、アプリをバックグラウンドにすると自動で再ロックされます。" }
+        ],
+        contactTitle: "サポート窓口（非公開メール）",
+        contactBody: '<a href="mailto:support@matrixloom.com">support@matrixloom.com</a> まで、アプリ版数・iOSバージョン・端末機種・再現手順を添えてご連絡ください（通常24〜48時間以内に返信します）。',
+        privacyWarn: "<strong>プライバシーのお願い：</strong>本物の身分証・パスポート・銀行カード・機密書類は絶対に添付しないでください。サンプル画像またはテキストでご説明ください。",
+        privacy: "プライバシーポリシー",
+        store: "App Store"
+      },
+      "ko": {
+        htmlLang: "ko",
+        docTitle: "CleanScan 고객지원 및 FAQ",
+        back: "← CleanScan 홈으로",
+        title: "CleanScan 도움말 및 고객지원",
+        lead: "100% 기기 내 오프라인 문서 스캐너 & PDF 툴박스 · MatrixLoom",
+        faqHeading: "자주 묻는 질문 (FAQ)",
+        faqs: [
+          { q: "1. 새 기기에서 Pro 구매 내역을 어떻게 복원하나요?", a: "처음 구매한 Apple 계정으로 로그인한 뒤 CleanScan → 설정 → '구매 복원'을 탭하세요. 일반 Pro와 얼리버드 Pro 모두 자동 복원됩니다. 구매 복원은 Pro 기능 권한만 복원하며 이전 기기의 로컬 문서는 복구하지 않습니다." },
+          { q: "2. 카메라 또는 사진 권한을 거부했을 때는 어떻게 하나요?", a: "iOS 설정 → CleanScan에서 카메라 또는 사진 권한을 허용해 주세요. 사진 쓰기 권한이 없어도 iOS 공유 시트를 통해 '파일' 앱이나 이메일로 스캔을 내보낼 수 있습니다." },
+          { q: "3. 인터넷 없이 오프라인 OCR이 어떻게 작동하나요?", a: "iOS의 Apple Vision을 기기 내에서 직접 실행하며, 사용 중인 iOS 버전이 지원하는 OCR 언어에 따라 텍스트를 인식합니다. 문서나 텍스트가 외부 서버로 전송되지 않아 비행기 모드에서도 사용할 수 있습니다." },
+          { q: "4. PDF를 목표 용량 이하로 압축할 수 없을 때는 어떻게 하나요?", a: "웹 제출 기준에 맞춰 10진 MB(1 MB = 1,000,000바이트)로 계산합니다. 페이지나 이미지가 많은 PDF가 최저 가독 화질에서도 한도를 초과하면 정확한 실제 크기를 안내하며, 목표 한도 상향·페이지 분할·현재 크기 그대로 내보내기 중 선택할 수 있습니다." },
+          { q: "5. A4 또는 US Letter 신분증 배치를 실제 비율로 인쇄하려면?", a: "용지 크기(A4 또는 US Letter)를 선택해 인쇄용 PDF를 내보낸 뒤, 프린터 대화상자에서 '실제 크기 / 100% 배율'('용지에 맞춤' 해제)을 선택하세요. 최종 인쇄 크기는 프린터 드라이버의 여백 및 배율 설정에도 영향을 받습니다." },
+          { q: "6. 문서 개인정보 잠금은 어떻게 작동하나요?", a: "잠긴 문서는 열기, 텍스트 검색, PDF 도구에서 불러오기, 삭제 시 Face ID / Touch ID 또는 기기 암호 인증이 필요하며, 앱이 백그라운드로 이동하면 자동으로 다시 잠깁니다." }
+        ],
+        contactTitle: "비공개 고객지원 문의",
+        contactBody: '<a href="mailto:support@matrixloom.com">support@matrixloom.com</a> 으로 앱 버전, iOS 버전, 기기 모델 및 재현 단계를 보내 주세요(보통 24~48시간 내 회신).',
+        privacyWarn: "<strong>개인정보 보호 안내:</strong> 실제 신분증, 여권, 은행 카드 또는 기밀 문서를 이메일에 첨부하지 마세요. 테스트용 샘플이나 텍스트 설명을 이용해 주세요.",
+        privacy: "개인정보 처리방침",
+        store: "App Store"
+      },
+      "de": {
+        htmlLang: "de",
+        docTitle: "CleanScan Hilfe & Support",
+        back: "← Zurück zu CleanScan",
+        title: "CleanScan Hilfe & Support",
+        lead: "Offline-Dokumentenscanner & PDF-Toolbox auf dem Gerät · MatrixLoom",
+        faqHeading: "Häufig gestellte Fragen (FAQ)",
+        faqs: [
+          { q: "1. Wie stelle ich meinen Pro-Kauf auf einem neuen Gerät wieder her?", a: "Melden Sie sich mit demselben Apple Account an, öffnen Sie CleanScan → Einstellungen → „Käufe wiederherstellen“. Sowohl Standard-Pro als auch Early-Bird-Pro werden automatisch wiederhergestellt. Dadurch werden nur Pro-Funktionen wiederhergestellt, keine gelöschten lokalen Dokumente." },
+          { q: "2. Kamera- oder Fotozugriff wurde abgelehnt – was tun?", a: "Öffnen Sie die iOS-Einstellungen → CleanScan und aktivieren Sie Kamera oder Fotos. Auch ohne Foto-Schreibzugriff können Sie Scans über das iOS-Teilen-Menü in „Dateien“ oder per E-Mail speichern." },
+          { q: "3. Wie funktioniert Offline-OCR ohne Internet?", a: "CleanScan nutzt Apple Vision direkt auf Ihrem Gerät entsprechend den von Ihrer iOS-Version unterstützten OCR-Sprachen. Weder Bilder noch erkannter Text verlassen Ihr Gerät – selbst im Flugmodus." },
+          { q: "4. Was passiert, wenn ein PDF nicht unter das Ziellimit komprimiert werden kann?", a: "CleanScan misst Zielgrößen in dezimalen MB (1 MB = 1.000.000 Bytes) passend zu Upload-Portalen. Überschreitet ein bildreiches PDF das Limit selbst bei niedrigster lesbarer Qualität, zeigt CleanScan die exakte Dateigröße an – Sie können das Limit erhöhen, das PDF aufteilen oder wie erzeugt exportieren." },
+          { q: "5. Wie drucke ich A4- oder US-Letter-Ausweislayouts maßstabsgetreu?", a: "Wählen Sie vor dem Export A4 oder US Letter und aktivieren Sie im Druckdialog „Originalgröße / 100 % Skalierung“ („An Seite anpassen“ deaktivieren). Die tatsächlichen Maße hängen zusätzlich vom Druckertreiber ab." },
+          { q: "6. Wie funktioniert die Dokumenten-Privatsphäresperre?", a: "Gesperrte Dokumente erfordern Face ID, Touch ID oder Ihren Gerätecode zum Öffnen, Durchsuchen, Laden in PDF-Werkzeugen oder Löschen und werden beim Wechseln in den Hintergrund automatisch erneut gesperrt." }
+        ],
+        contactTitle: "Privater E-Mail-Support",
+        contactBody: 'Schreiben Sie an <a href="mailto:support@matrixloom.com">support@matrixloom.com</a> mit App-Version, iOS-Version, Gerätemodell und Fehlerbeschreibung. Antwort meist innerhalb von 24–48 Stunden.',
+        privacyWarn: "<strong>Datenschutzhinweis:</strong> Senden Sie niemals echte Ausweise, Reisepässe, Bankkarten oder vertrauliche Verträge per E-Mail. Nutzen Sie Beispieldokumente oder eine Textbeschreibung.",
+        privacy: "Datenschutz",
+        store: "App Store"
+      },
+      "fr": {
+        htmlLang: "fr",
+        docTitle: "CleanScan Aide & Support",
+        back: "← Retour à CleanScan",
+        title: "CleanScan Aide & Support",
+        lead: "Scanner de documents hors ligne & boîte à outils PDF · MatrixLoom",
+        faqHeading: "Questions fréquentes (FAQ)",
+        faqs: [
+          { q: "1. Comment restaurer mon achat Pro sur un nouvel appareil ?", a: "Connectez-vous avec le même compte Apple, ouvrez CleanScan → Réglages → « Restaurer les achats ». Les achats uniques Pro standard et Early-Bird sont restaurés automatiquement. Cela restaure uniquement vos droits Pro, pas les documents locaux d'un ancien appareil." },
+          { q: "2. L'accès à l'appareil photo ou aux photos a été refusé : comment corriger ?", a: "Ouvrez Réglages iOS → CleanScan et activez Appareil photo ou Photos. Sans accès en écriture à Photos, vous pouvez toujours exporter vos scans vers Fichiers ou Mail via le menu Partager." },
+          { q: "3. Comment l'OCR fonctionne-t-il hors ligne ?", a: "CleanScan utilise Apple Vision directement sur votre appareil selon les langues OCR prises en charge par votre version d'iOS. Aucune image ni texte n'est envoyé sur un serveur, même en mode Avion." },
+          { q: "4. Que faire si un PDF ne peut pas descendre sous ma taille cible ?", a: "CleanScan calcule les limites en Mo décimaux (1 Mo = 1 000 000 octets) comme les portails web. Si un PDF volumineux dépasse encore la limite à la qualité lisible minimale, CleanScan affiche la taille réelle et vous permet d'augmenter la limite, de diviser le PDF ou d'exporter tel quel." },
+          { q: "5. Comment imprimer les mises en page A4 ou US Letter à l'échelle 1:1 ?", a: "Choisissez A4 ou US Letter avant d'exporter le PDF prêt à imprimer, puis sélectionnez « Taille réelle / Échelle 100 % » (désactivez « Ajuster à la page ») dans la fenêtre d'impression. Les dimensions finales dépendent aussi des réglages de votre imprimante." },
+          { q: "6. Comment fonctionne le verrouillage de confidentialité ?", a: "Les documents verrouillés exigent Face ID, Touch ID ou le code de l'appareil avant d'ouvrir, rechercher, utiliser dans les outils PDF ou supprimer, et se reverrouillent automatiquement en arrière-plan." }
+        ],
+        contactTitle: "Contacter le support privé",
+        contactBody: 'Écrivez à <a href="mailto:support@matrixloom.com">support@matrixloom.com</a> en précisant la version de CleanScan, votre version d\'iOS, le modèle d\'appareil et les étapes pour reproduire le problème (réponse sous 24 à 48 h).',
+        privacyWarn: "<strong>Rappel de confidentialité :</strong> Ne joignez jamais de vraies pièces d'identité, passeports, cartes bancaires ou contrats confidentiels. Utilisez un exemple ou une description écrite.",
+        privacy: "Confidentialité",
+        store: "App Store"
+      },
+      "es": {
+        htmlLang: "es",
+        docTitle: "CleanScan Ayuda y soporte",
+        back: "← Volver a CleanScan",
+        title: "CleanScan Ayuda y soporte",
+        lead: "Escáner de documentos sin conexión y herramientas PDF · MatrixLoom",
+        faqHeading: "Preguntas frecuentes (FAQ)",
+        faqs: [
+          { q: "1. ¿Cómo restauro mi compra Pro en un dispositivo nuevo?", a: "Inicia sesión con la misma cuenta de Apple usada en la compra original, abre CleanScan → Ajustes → toca «Restaurar compras». Tanto Pro estándar como Early-Bird Pro se restauran automáticamente. Esto restaura solo las funciones Pro, no los documentos locales de un dispositivo anterior." },
+          { q: "2. Denegué el permiso de Cámara o Fotos, ¿cómo lo activo?", a: "Abre Ajustes de iOS → CleanScan y activa Cámara o Fotos. Aunque no concedas escritura en Fotos, puedes exportar escaneos mediante la hoja de compartir a Archivos o Correo." },
+          { q: "3. ¿Cómo funciona el OCR sin conexión a internet?", a: "CleanScan ejecuta Apple Vision directamente en tu dispositivo según los idiomas admitidos por tu versión de iOS. Ninguna imagen ni texto sale del dispositivo, incluso en modo avión." },
+          { q: "4. ¿Qué ocurre si un PDF no se puede comprimir por debajo de mi tamaño objetivo?", a: "CleanScan mide los límites en MB decimales (1 MB = 1.000.000 bytes) como los portales web. Si un PDF denso sigue superando el límite con la calidad legible mínima, CleanScan te muestra el tamaño exacto y te deja subir el límite, dividir páginas o exportar tal cual." },
+          { q: "5. ¿Cómo imprimo diseños de ID en US Letter o A4 a escala real 1:1?", a: "Elige US Letter o A4 antes de exportar el PDF listo para imprimir y selecciona «Tamaño real / Escala 100 %» (desactiva «Ajustar a la página») en tu impresora. El tamaño físico final también depende de los ajustes del controlador de tu impresora." },
+          { q: "6. ¿Cómo funciona el bloqueo privado de documentos?", a: "Los documentos bloqueados requieren Face ID, Touch ID o el código del dispositivo para abrirse, buscar texto, usarse en herramientas PDF o eliminarse, y se vuelven a bloquear al pasar a segundo plano." }
+        ],
+        contactTitle: "Contactar con soporte privado",
+        contactBody: 'Escribe a <a href="mailto:support@matrixloom.com">support@matrixloom.com</a> indicando la versión de CleanScan, versión de iOS, modelo de dispositivo y pasos para reproducirlo (respuesta habitual en 24–48 h).',
+        privacyWarn: "<strong>Aviso de privacidad:</strong> Nunca adjuntes identificaciones reales, pasaportes, tarjetas bancarias ni contratos confidenciales. Usa documentos de ejemplo o descríbelo en texto.",
+        privacy: "Política de privacidad",
+        store: "App Store"
+      },
+      "zh-Hant": {
+        htmlLang: "zh-Hant",
+        docTitle: "淨掃（CleanScan）幫助與技術支援",
+        back: "← 返回淨掃首頁",
+        title: "淨掃（CleanScan）幫助與技術支援",
+        lead: "純本機離線文件掃描與 PDF 工具箱 · MatrixLoom",
+        faqHeading: "常見問題（FAQ）",
+        faqs: [
+          { q: "1. 換機或重裝後如何恢復 Pro（含早鳥版）買斷權益？", a: "請確認登入原購買之同一 Apple 帳號，打開淨掃 → 設定 → 點擊「恢復購買」。標準 Pro 與早鳥 Pro 均會自動恢復。請注意：恢復購買僅恢復 Pro 功能，不會復原舊裝置上已刪除的本機文件。" },
+          { q: "2. 拒絕相機或相簿權限後如何重新開啟？", a: "請前往 iOS「設定 → 淨掃」開啟相機或相簿權限。若未授予相簿寫入權限，您仍可透過系統分享選單將圖片或 PDF 儲存至「檔案」App 或寄送郵件。" },
+          { q: "3. 為什麼離線 OCR 不需要連網？", a: "淨掃直接於裝置端呼叫 Apple Vision 模型，並依您目前 iOS 系統支援的語言進行離線辨識，影像與文字絕不上傳伺服器，飛航模式下也能正常使用。" },
+          { q: "4. 若 PDF 無法壓縮到目標體積以內怎麼辦？", a: "淨掃採十進位 MB（1 MB = 1,000,000 位元組）對齊網頁上傳門檻。若多頁高密度 PDF 在最低可讀畫質下仍超出上限，應用會顯示實際檔案大小，並提供放寬目標上限、拆頁處理或按現有大小匯出三種選擇。" },
+          { q: "5. 列印 A4 或 US Letter 證件拼版如何保持 1:1 比例？", a: "匯出前請先選擇紙張尺寸（A4 或 US Letter），透過 AirPrint 或「檔案」列印時選擇「實際大小 / 100% 縮放」（關閉自動縮放）。最終實體尺寸亦取決於印表機驅動之邊界與縮放設定。" },
+          { q: "6. 文件隱私鎖如何保護敏感檔案？", a: "上鎖後，開啟文件、全文檢索、於 PDF 工具箱讀取或刪除該文件皆須通過 Face ID、Touch ID 或裝置密碼驗證，切換至背景後會自動重新上鎖。" }
+        ],
+        contactTitle: "聯絡私密技術支援",
+        contactBody: '請寄信至 <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>，附上 CleanScan 版本、iOS 版本、機型與重現步驟，我們通常於 24–48 小時內回覆。',
+        privacyWarn: "<strong>隱私提醒：</strong>切勿於客服郵件中夾帶真實身分證、護照、銀行卡或機密合約原件，請使用範例檔或純文字描述問題。",
+        privacy: "隱私權政策",
+        store: "App Store"
+      },
+      "zh-Hans": {
+        htmlLang: "zh-CN",
+        docTitle: "净扫（CleanScan）帮助与技术支持",
+        back: "← 返回净扫首页",
+        title: "净扫（CleanScan）帮助与技术支持",
+        lead: "纯本地离线文档扫描与 PDF 工具箱 · MatrixLoom",
+        faqHeading: "常见问题（FAQ）",
+        faqs: [
+          { q: "1. 换手机或重装后如何恢复 Pro（含早鸟版）买断权益？", a: "请确认当前设备已登录购买时的同一 Apple 账户，打开净扫 → 右上角「设置」→ 点击「恢复购买」。标准 Pro 与早鸟 Pro 均可自动恢复。请注意：恢复购买仅恢复 Pro 功能权益，不会恢复旧设备上已删除的本地文档。" },
+          { q: "2. 拒绝相机或相册权限后如何重新开启？", a: "请前往 iOS「系统设置 → 净扫」开启相机或相册权限；若不想授予相册写入权限，您仍可通过系统分享面板将图片或 PDF 保存到「文件」App 或发送至邮件。" },
+          { q: "3. 为什么离线 OCR 不需要联网？", a: "净扫直接调用设备端 Apple Vision 模型，按您当前 iOS 系统支持的语言进行本地识别，图片与文字不上传任何服务器，开启飞行模式也可正常提字。" },
+          { q: "4. 如果 PDF 无法压缩到目标体积以内怎么办？", a: "净扫采用十进制 MB（1 MB = 1,000,000 字节）以对齐网页上传限制。若多页或高密度扫描件在最低可读清晰度下仍超过上限，应用会明确提示当前实际体积，您可以选择调大目标上限、先拆分页面，或按当前体积直接导出。" },
+          { q: "5. 打印 A4 或 US Letter 证件拼版如何保持 1:1 比例？", a: "导出前请选择对应纸张尺寸（A4 或 US Letter），通过 AirPrint 或「文件」打印时在打印设置中选择「实际大小 / 100% 缩放」（关闭「缩放以适合页面」）。最终纸面尺寸亦取决于打印机驱动的边距与缩放设置。" },
+          { q: "6. 文档隐私锁涵盖哪些保护？", a: "开启隐私锁后，打开文档、搜索正文、通过 PDF 工具箱读取或删除文档均需通过面容 ID、触控 ID 或设备密码验证，应用切入后台会自动重新锁定。" }
+        ],
+        contactTitle: "联系私密技术支持",
+        contactBody: '请发送邮件至 <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>，附上您的 CleanScan 版本、iOS 版本、机型与问题复现步骤（通常 24–48 小时内回复）。',
+        privacyWarn: "<strong>隐私提醒：</strong>切勿在技术支持邮件中附带真实身份证、护照、银行卡或敏感合同原件，请使用示例文件或纯文字描述问题。",
+        privacy: "隐私政策",
+        store: "App Store"
+      }
+    };
+
+    function normalizeLang(raw) {
+      if (!raw) return null;
+      const l = raw.trim().toLowerCase().replace(/_/g, "-");
+      if (l === "zh-hant" || l.startsWith("zh-hant-") || l === "zh-tw" || l === "zh-hk" || l === "zh-mo") return "zh-Hant";
+      if (l === "zh-hans" || l.startsWith("zh-hans-") || l === "zh-cn" || l === "zh-sg" || l === "zh") return "zh-Hans";
+      if (l.startsWith("ja")) return "ja";
+      if (l.startsWith("ko")) return "ko";
+      if (l.startsWith("de")) return "de";
+      if (l.startsWith("fr")) return "fr";
+      if (l.startsWith("es")) return "es";
+      if (l.startsWith("en")) return "en";
+      return null;
+    }
+
+    function detectLang() {
+      const q = normalizeLang(new URLSearchParams(window.location.search).get("lang"));
+      if (q) return q;
+      const saved = normalizeLang(localStorage.getItem("cs_lang"));
+      if (saved) return saved;
+      const navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (const raw of navs) {
+        const hit = normalizeLang(raw);
+        if (hit) return hit;
+      }
+      return "en";
+    }
+
+    function applyLang(lang, updateUrl) {
+      const code = I18N[lang] ? lang : "en";
+      const t = I18N[code];
+      try { localStorage.setItem("cs_lang", code); } catch (_) {}
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.docTitle;
+      document.getElementById("backLink").textContent = t.back;
+      document.getElementById("backLink").href = "./index.html?lang=" + encodeURIComponent(code);
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("lead").textContent = t.lead;
+      document.getElementById("faqHeading").textContent = t.faqHeading;
+      document.getElementById("faqs").innerHTML = t.faqs.map(f =>
+        `<div class="faq-item"><strong>${f.q}</strong><p>${f.a}</p></div>`
+      ).join("");
+      document.getElementById("contactTitle").textContent = t.contactTitle;
+      document.getElementById("contactBody").innerHTML = t.contactBody;
+      document.getElementById("privacyWarn").innerHTML = t.privacyWarn;
+      document.getElementById("privacyLink").textContent = t.privacy;
+      document.getElementById("privacyLink").href = "./privacy.html?lang=" + encodeURIComponent(code);
+      document.getElementById("storeLink").textContent = t.store;
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === code));
+      if (updateUrl && window.history && window.history.replaceState) {
+        const u = new URL(window.location.href);
+        u.searchParams.set("lang", code);
+        window.history.replaceState({}, "", u.toString());
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
+    });
+    applyLang(detectLang(), false);
+  </script>
 </body>
 </html>

@@ -1,61 +1,344 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>净扫（CleanScan）— 极简纯本地离线文档扫描与 PDF 工具箱</title>
+  <title>CleanScan — Offline Document Scanner &amp; PDF Toolbox</title>
+  <meta name="description" content="100% on-device offline document scanner and PDF toolbox for iPhone and iPad. Shadow cleanup, US Letter &amp; A4 ID layouts, Apple Vision OCR, and target-size PDF compression." />
   <style>
-    :root { --bg: #f6f8fb; --card: #ffffff; --text: #182030; --muted: #5b667a; --accent: #1668ff; }
+    :root { --bg: #f6f8fb; --card: #ffffff; --text: #182030; --muted: #5b667a; --accent: #1668ff; --border: #e6ecf5; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    main { max-width: 780px; margin: 40px auto; padding: 40px 28px; background: var(--card); border-radius: 24px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06); }
-    .badge { display: inline-block; background: #e8f1ff; color: var(--accent); font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
-    h1 { font-size: 30px; margin: 0 0 10px; }
-    .sub { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 24px 0; }
-    .item { background: #f8fafc; border: 1px solid #e6ecf5; border-radius: 14px; padding: 16px; }
-    .item strong { display: block; margin-bottom: 4px; font-size: 15px; }
-    .item span { font-size: 13px; color: var(--muted); }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 24px 16px 48px; }
+    main { max-width: 860px; margin: 0 auto; padding: 36px 28px; background: var(--card); border-radius: 24px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06); }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .badge { display: inline-block; background: #e8f1ff; color: var(--accent); font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn { appearance: none; border: 1px solid #d7e0ee; background: #fff; color: var(--muted); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .lang-btn:hover { color: var(--text); border-color: var(--accent); }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    h1 { font-size: 32px; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 16px; margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 12px; font-weight: 700; font-size: 14px; text-decoration: none; transition: opacity 0.15s ease, transform 0.15s ease; }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-secondary { background: #eef3fb; color: var(--accent); }
-    footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+    .cta-note { font-size: 13px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 24px 0; }
+    .item { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .item strong { display: block; margin-bottom: 5px; font-size: 15px; color: var(--text); }
+    .item span { font-size: 13.5px; color: var(--muted); }
+    .tier-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin: 24px 0; }
+    .tier-box h2 { font-size: 16px; margin: 0 0 8px; color: var(--accent); }
+    .tier-box p { margin: 4px 0; font-size: 14px; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    @media (max-width: 560px) { main { padding: 24px 18px; border-radius: 18px; } h1 { font-size: 26px; } }
   </style>
 </head>
 <body>
   <main>
-    <div class="badge">100% 纯本地离线 · 零广告 · 一次买断</div>
-    <h1>净扫（CleanScan）</h1>
-    <p class="sub">反订阅纯本地离线文档扫描与 PDF 轻工具箱。所有影像与文字均在您的设备端侧本地处理，文件绝不上传云端。</p>
+    <div class="topbar">
+      <div class="badge" id="badge">100% On-Device Offline · Ad-Free · One-Time Pro</div>
+      <div class="lang-bar" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+        <button class="lang-btn" data-lang="de">Deutsch</button>
+        <button class="lang-btn" data-lang="fr">Français</button>
+        <button class="lang-btn" data-lang="es">Español</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+      </div>
+    </div>
 
-    <div class="grid">
+    <h1 id="title">CleanScan</h1>
+    <p class="sub" id="subtitle">Minimalist, 100% on-device offline document scanner and PDF toolbox for iPhone and iPad. Scan, clean shadows, run Apple Vision OCR, and export without accounts, ads, or cloud uploads.</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" id="cta" href="https://apps.apple.com/app/id6843880850" target="_blank" rel="noopener">Download on the App Store</a>
+      <span class="cta-note" id="ctaNote">Free core scanner · Optional one-time Pro purchase · Check your local App Store for pricing</span>
+    </div>
+
+    <div class="grid" id="cards">
       <div class="item">
-        <strong>Metal 留红章去阴影</strong>
-        <span>局部光照均衡洗白灰底阴影，独立保护鲜红公章与蓝笔签名。</span>
+        <strong>Shadow Cleanup &amp; Red-Seal Protection</strong>
+        <span>On-device Metal illumination equalization cleans gray paper shadows while preserving red stamps, blue ink signatures, and crisp fine print.</span>
       </div>
       <div class="item">
-        <strong>证件 1:1 A4 防盗水印</strong>
-        <span>身份证、户口本、护照、银行卡 1:1 排布，自定义斜纹防盗水印。</span>
+        <strong>US Letter &amp; A4 ID Layouts</strong>
+        <span>Arrange ID cards, bank cards, and passports onto US Letter or A4 sheets with customizable diagonal purpose watermarks for print-ready PDFs.</span>
       </div>
       <div class="item">
-        <strong>PDF 按目标体积压缩</strong>
-        <span>二分查找最优清晰度与 DPI，一键压至 &lt; 2MB，支持合并/拆分/加密/手写签章。</span>
+        <strong>Target-Size PDF Compression &amp; Toolbox</strong>
+        <span>Compress PDFs toward decimal MB upload limits with clear fallback choices (raise limit, split pages, or export as-is), plus merge, split, encrypt, and sign.</span>
       </div>
       <div class="item">
-        <strong>Vision 纯离线中英文 OCR</strong>
-        <span>断网可用，一键复制或导出 TXT，支持首页秒搜文档正文内容。</span>
+        <strong>On-Device Apple Vision OCR</strong>
+        <span>Runs locally via Apple Vision according to your iOS language capabilities — copy text, export TXT, and search unlocked documents even in Airplane Mode.</span>
       </div>
+    </div>
+
+    <div class="tier-box">
+      <h2 id="tierTitle">Free Tier vs. One-Time Pro</h2>
+      <p id="tierFree"><strong>Free:</strong> Watermark-free single-page image export, single-page offline OCR, and PDF export up to 3 pages per document — no ads or account required.</p>
+      <p id="tierPro"><strong>Pro (One-Time Purchase, No Subscription):</strong> Unlimited multi-page PDF export, ID Card Studio (US Letter &amp; A4), PDF Toolbox (target-size compression, merge, split, password lock, handwritten signatures), batch OCR, and Face ID / Touch ID Document Privacy Lock.</p>
     </div>
 
     <div class="links">
-      <a class="btn btn-primary" href="./privacy.html">隐私政策 / Privacy Policy</a>
-      <a class="btn btn-secondary" href="./support.html">帮助与技术支持 / Support</a>
+      <a class="btn btn-secondary" id="linkSupport" href="./support.html?lang=en">Help &amp; Support</a>
+      <a class="btn btn-secondary" id="linkPrivacy" href="./privacy.html?lang=en">Privacy Policy</a>
     </div>
 
     <footer>
-      © 2026 MatrixLoom (matrixloom.com) · 联系邮箱：<a href="mailto:support@matrixloom.com" style="color: var(--accent);">support@matrixloom.com</a>
+      <span id="footerCopy">© 2026 MatrixLoom (matrixloom.com) · CleanScan</span>
+      <span id="footerContact">Private Support: <a href="mailto:support@matrixloom.com">support@matrixloom.com</a></span>
     </footer>
   </main>
+
+  <script>
+    const I18N = {
+      "en": {
+        htmlLang: "en",
+        docTitle: "CleanScan — Offline Document Scanner & PDF Toolbox",
+        badge: "100% On-Device Offline · Ad-Free · One-Time Pro",
+        title: "CleanScan",
+        subtitle: "Minimalist, 100% on-device offline document scanner and PDF toolbox for iPhone and iPad. Scan, clean shadows, run Apple Vision OCR, and export without accounts, ads, or cloud uploads.",
+        cta: "Download on the App Store",
+        ctaNote: "Free core scanner · Optional one-time Pro purchase · Check your local App Store for pricing",
+        cards: [
+          { t: "Shadow Cleanup & Red-Seal Protection", d: "On-device Metal illumination equalization cleans gray paper shadows while preserving red stamps, blue ink signatures, and crisp fine print." },
+          { t: "US Letter & A4 ID Layouts", d: "Arrange ID cards, bank cards, and passports onto US Letter or A4 sheets with customizable diagonal purpose watermarks for print-ready PDFs." },
+          { t: "Target-Size PDF Compression & Toolbox", d: "Compress PDFs toward decimal MB upload limits with clear fallback choices (raise limit, split pages, or export as-is), plus merge, split, encrypt, and sign." },
+          { t: "On-Device Apple Vision OCR", d: "Runs locally via Apple Vision according to your iOS language capabilities — copy text, export TXT, and search unlocked documents even in Airplane Mode." }
+        ],
+        tierTitle: "Free Tier vs. One-Time Pro",
+        tierFree: "<strong>Free:</strong> Watermark-free single-page image export, single-page offline OCR, and PDF export up to 3 pages per document — no ads or account required.",
+        tierPro: "<strong>Pro (One-Time Purchase, No Subscription):</strong> Unlimited multi-page PDF export, ID Card Studio (US Letter & A4), PDF Toolbox (target-size compression, merge, split, password lock, handwritten signatures), batch OCR, and Face ID / Touch ID Document Privacy Lock.",
+        support: "Help & Support",
+        privacy: "Privacy Policy",
+        footerCopy: "© 2026 MatrixLoom (matrixloom.com) · CleanScan",
+        footerContact: 'Private Support: <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>'
+      },
+      "ja": {
+        htmlLang: "ja",
+        docTitle: "CleanScan — 完全オフライン書類スキャナー＆PDFツールボックス",
+        badge: "100% 端末内オフライン · 広告ゼロ · 買い切りPro",
+        title: "CleanScan",
+        subtitle: "iPhone・iPad向けの完全ローカル・オフライン書類スキャナー＆PDFツールボックス。アカウント登録やクラウド送信なしで、影除去・Apple Vision OCR・PDF書き出しが完結します。",
+        cta: "App Store でダウンロード",
+        ctaNote: "基本スキャン無料 · 買い切りProあり（自動更新なし）· 価格は各地域のApp Storeをご確認ください",
+        cards: [
+          { t: "影除去 ＆ 朱印・署名保護", d: "端末内Metal処理で紙面の灰色の影を均一に明るくし、赤い印鑑や青いペン署名、細かい文字を鮮明に保ちます。" },
+          { t: "A4・US Letter 身分証レイアウト", d: "身分証明書やパスポート、カードをA4またはUS Letter用紙に整列し、用途限定の斜め透かし入り印刷用PDFを作成できます。" },
+          { t: "目標サイズPDF圧縮 ＆ ツールボックス", d: "提出上限に合わせた10進MB目標圧縮に対応。目標に届かない場合は上限変更・ページ分割・現在サイズでの書き出しを選べます。結合・分割・暗号化・署名もオフライン完結。" },
+          { t: "端末内 Apple Vision OCR", d: "iOSのApple Vision対応言語に基づき完全オフラインで文字認識。テキストコピー、TXT出力、ロック解除済み書類の全文検索に対応します。" }
+        ],
+        tierTitle: "無料版と買い切りProの違い",
+        tierFree: "<strong>無料版：</strong>透かしなしの単ページ画像書き出し、単ページオフラインOCR、1書類あたり最大3ページのPDF書き出しが広告なしで利用できます。",
+        tierPro: "<strong>Pro（買い切り・サブスクなし）：</strong>4ページ以上のPDF書き出し、身分証レイアウト（A4 / US Letter）、PDFツールボックス（目標サイズ圧縮・結合・分割・パスワード保護・手書き署名）、一括OCR、Face ID / Touch ID書類ロックを解放します。",
+        support: "サポート・FAQ",
+        privacy: "プライバシーポリシー",
+        footerCopy: "© 2026 MatrixLoom (matrixloom.com) · CleanScan",
+        footerContact: 'サポート窓口：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a>'
+      },
+      "ko": {
+        htmlLang: "ko",
+        docTitle: "CleanScan — 100% 오프라인 문서 스캐너 & PDF 툴박스",
+        badge: "100% 기기 내 오프라인 · 광고 없음 · 평생 소장 Pro",
+        title: "CleanScan",
+        subtitle: "iPhone 및 iPad용 완전 오프라인 문서 스캐너 및 PDF 툴박스. 회원가입, 광고, 클라우드 업로드 없이 그림자 제거, Apple Vision OCR, PDF 내보내기를 기기에서 직접 처리합니다.",
+        cta: "App Store에서 다운로드",
+        ctaNote: "핵심 스캔 무료 · 선택형 일회성 Pro 구매(구독 없음) · 정확한 가격은 현지 App Store 확인",
+        cards: [
+          { t: "그림자 제거 및 도장·서명 보호", d: "기기 내 Metal 조명 보정으로 종이 그림자를 깔끔하게 정리하면서 빨간 도장과 파란 펜 서명을 선명하게 유지합니다." },
+          { t: "A4 및 US Letter 신분증 배치", d: "신분증, 카드, 여권을 A4 또는 US Letter 용지에 깔끔하게 배치하고 용도 제한 대각선 워터마크를 추가할 수 있습니다." },
+          { t: "목표 용량 PDF 압축 및 툴박스", d: "10진 MB 업로드 한도에 맞춰 압축하며, 목표 용량 미달 시 한도 상향·페이지 분할·현재 용량 내보내기 대안을 제공합니다. 병합·분할·암호화·서명도 지원합니다." },
+          { t: "기기 내 Apple Vision OCR", d: "iOS Apple Vision 지원 언어에 따라 오프라인으로 텍스트를 인식해 복사, TXT 내보내기 및 잠금 해제 문서 검색을 지원합니다." }
+        ],
+        tierTitle: "무료 버전과 일회성 Pro 비교",
+        tierFree: "<strong>무료:</strong> 워터마크 없는 단일 페이지 이미지 내보내기, 단일 페이지 오프라인 OCR, 문서당 최대 3페이지 PDF 내보내기(광고·계정 불필요).",
+        tierPro: "<strong>Pro (일회성 구매, 정기결제 없음):</strong> 무제한 다중 페이지 PDF 내보내기, 신분증 배치(A4 / US Letter), PDF 툴박스(목표 용량 압축·병합·분할·비밀번호 잠금·손글씨 서명), 일괄 OCR, Face ID / Touch ID 문서 잠금.",
+        support: "고객지원 및 FAQ",
+        privacy: "개인정보 처리방침",
+        footerCopy: "© 2026 MatrixLoom (matrixloom.com) · CleanScan",
+        footerContact: '비공개 지원 이메일: <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>'
+      },
+      "de": {
+        htmlLang: "de",
+        docTitle: "CleanScan — Offline-Dokumentenscanner & PDF-Toolbox",
+        badge: "100 % lokal offline · Werbefrei · Einmaliger Pro-Kauf",
+        title: "CleanScan",
+        subtitle: "Minimalistischer Offline-Dokumentenscanner und PDF-Werkzeugkasten für iPhone und iPad. Scannen, Schatten entfernen, Apple Vision OCR nutzen und exportieren – ohne Konto, Werbung oder Cloud-Upload.",
+        cta: "Im App Store laden",
+        ctaNote: "Basis-Scan kostenlos · Optionaler Einmalkauf für Pro · Lokale Preise im App Store",
+        cards: [
+          { t: "Schattenentfernung & Stempelschutz", d: "Lokale Metal-Bildverarbeitung hellt graue Schatten gleichmäßig auf und bewahrt rote Stempel, blaue Unterschriften und feine Schrift." },
+          { t: "A4- & US-Letter-Ausweislayouts", d: "Ordnen Sie Ausweise, Karten und Pässe sauber auf A4 oder US Letter an – inklusive diagonaler Zweck-Wasserzeichen für druckfertige PDFs." },
+          { t: "Zielgrößen-PDF-Komprimierung & Toolbox", d: "Komprimiert PDFs gezielt für dezimale MB-Upload-Limits mit klaren Optionen (Limit erhöhen, Seiten teilen oder direkt exportieren), plus Zusammenführen, Teilen, Passwortschutz und Signieren." },
+          { t: "Lokale Apple Vision OCR", d: "Erkennt Text direkt auf dem Gerät gemäß den unterstützten iOS-Vision-Sprachen – Text kopieren, als TXT exportieren und entsperrte Dokumente offline durchsuchen." }
+        ],
+        tierTitle: "Kostenlose Version vs. Einmaliges Pro",
+        tierFree: "<strong>Kostenlos:</strong> Wasserzeichenfreier Einzelseiten-Bildexport, Einzelseiten-Offline-OCR und PDF-Export bis zu 3 Seiten pro Dokument – ohne Werbung oder Konto.",
+        tierPro: "<strong>Pro (Einmalkauf, kein Abo):</strong> Unbegrenzter mehrseitiger PDF-Export, Ausweis-Studio (A4 & US Letter), PDF-Toolbox (Zielkomprimierung, Zusammenführen, Teilen, Passwort, Unterschriften), Stapel-OCR und Face ID / Touch ID Dokumentensperre.",
+        support: "Hilfe & Support",
+        privacy: "Datenschutz",
+        footerCopy: "© 2026 MatrixLoom (matrixloom.com) · CleanScan",
+        footerContact: 'Privater Support: <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>'
+      },
+      "fr": {
+        htmlLang: "fr",
+        docTitle: "CleanScan — Scanner de documents hors ligne & Boîte à outils PDF",
+        badge: "100 % hors ligne sur l'appareil · Sans pub · Pro en achat unique",
+        title: "CleanScan",
+        subtitle: "Scanner de documents et boîte à outils PDF 100 % hors ligne pour iPhone et iPad. Numérisez, supprimez les ombres, lancez l'OCR Apple Vision et exportez sans compte, sans pub et sans cloud.",
+        cta: "Télécharger dans l'App Store",
+        ctaNote: "Numérisation essentielle gratuite · Pro en achat unique · Voir le tarif sur votre App Store local",
+        cards: [
+          { t: "Suppression d'ombres & protection des tampons", d: "Le traitement Metal local éclaircit les ombres grises tout en préservant les tampons rouges, signatures bleues et textes fins." },
+          { t: "Mise en page A4 & US Letter pour pièces d'identité", d: "Disposez cartes d'identité, cartes bancaires et passeports sur A4 ou US Letter avec filigranes diagonaux personnalisables." },
+          { t: "Compression PDF par taille cible & outils", d: "Compresse les PDF vers une limite en Mo décimaux avec solutions claires (relever la limite, diviser les pages ou exporter tel quel), plus fusion, découpage, mot de passe et signature." },
+          { t: "OCR hors ligne Apple Vision", d: "Reconnaissance de texte locale selon les langues prises en charge par Apple Vision sur iOS : copiez, exportez en TXT et recherchez hors ligne." }
+        ],
+        tierTitle: "Version gratuite vs Pro (achat unique)",
+        tierFree: "<strong>Gratuit :</strong> Export image d'une page sans filigrane, OCR hors ligne sur une page et export PDF jusqu'à 3 pages par document, sans pub ni compte.",
+        tierPro: "<strong>Pro (achat unique, sans abonnement) :</strong> Export PDF multipage illimité, Studio Pièces d'identité (A4 & US Letter), Boîte à outils PDF (compression cible, fusion, découpage, mot de passe, signature manuscrite), OCR par lot et verrouillage Face ID / Touch ID.",
+        support: "Aide & Support",
+        privacy: "Confidentialité",
+        footerCopy: "© 2026 MatrixLoom (matrixloom.com) · CleanScan",
+        footerContact: 'Support privé : <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>'
+      },
+      "es": {
+        htmlLang: "es",
+        docTitle: "CleanScan — Escáner de documentos sin conexión y herramientas PDF",
+        badge: "100 % en el dispositivo · Sin anuncios · Pro de pago único",
+        title: "CleanScan",
+        subtitle: "Escáner de documentos y caja de herramientas PDF 100 % sin conexión para iPhone y iPad. Escanea, limpia sombras, usa OCR de Apple Vision y exporta sin cuentas, anuncios ni subidas a la nube.",
+        cta: "Descargar en el App Store",
+        ctaNote: "Escaneo básico gratis · Pro opcional de pago único · Consulta el precio en tu App Store local",
+        cards: [
+          { t: "Limpieza de sombras y protección de sellos", d: "El procesamiento Metal local elimina sombras grises conservando sellos rojos, firmas azules y textos finos." },
+          { t: "Diseño de documentos en US Letter y A4", d: "Organiza identificaciones, tarjetas y pasaportes en hojas US Letter o A4 con marcas de agua diagonales personalizables." },
+          { t: "Compresión PDF por tamaño objetivo", d: "Comprime PDFs según límites en MB decimales con opciones claras si el archivo excede el objetivo (subir límite, dividir páginas o exportar tal cual), además de unir, dividir, cifrar y firmar." },
+          { t: "OCR sin conexión con Apple Vision", d: "Funciona en el dispositivo según los idiomas admitidos por Apple Vision en iOS: copia texto, exporta TXT y busca documentos desbloqueados sin internet." }
+        ],
+        tierTitle: "Plan gratuito vs. Pro (pago único)",
+        tierFree: "<strong>Gratis:</strong> Exportación de imágenes de una página sin marca de agua, OCR sin conexión de una página y exportación PDF de hasta 3 páginas por documento, sin anuncios ni cuenta.",
+        tierPro: "<strong>Pro (pago único, sin suscripción):</strong> Exportación PDF multipágina ilimitada, Estudio de ID (US Letter y A4), herramientas PDF (compresión objetivo, unir, dividir, contraseña, firma manuscrita), OCR por lotes y bloqueo con Face ID / Touch ID.",
+        support: "Ayuda y soporte",
+        privacy: "Política de privacidad",
+        footerCopy: "© 2026 MatrixLoom (matrixloom.com) · CleanScan",
+        footerContact: 'Soporte privado: <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>'
+      },
+      "zh-Hant": {
+        htmlLang: "zh-Hant",
+        docTitle: "淨掃（CleanScan）— 純本機離線文件掃描與 PDF 工具箱",
+        badge: "100% 本機離線 · 零廣告 · Pro 一次買斷",
+        title: "淨掃（CleanScan）",
+        subtitle: "專為 iPhone 與 iPad 打造的純本機離線文件掃描與 PDF 輕工具箱。免註冊帳號、零廣告、檔案不上傳雲端，所有掃描、去陰影、Apple Vision OCR 與 PDF 處理皆於裝置端完成。",
+        cta: "前往 App Store 下載",
+        ctaNote: "核心掃描免費 · 可選一次性 Pro 買斷（無訂閱）· 實際價格以當地 App Store 為準",
+        cards: [
+          { t: "柔和去陰影與留紅章保護", d: "透過本機 Metal 光照均衡清除灰底陰影，保護鮮紅印章、藍筆簽名與細小文字清晰度。" },
+          { t: "US Letter 與 A4 證件拼版", d: "支援身分證、銀行卡與護照按比例排布至 A4 或 US Letter 紙張，並可自訂斜紋用途浮水印。" },
+          { t: "目標體積 PDF 壓縮與工具箱", d: "按十進位 MB 上限壓縮 PDF，若高密度多頁檔仍超限會明確提示並提供放寬上限、拆頁或原樣匯出選項；另支援合併、拆分、加密與手寫簽名。" },
+          { t: "本機 Apple Vision 離線 OCR", d: "依據 iOS 系統 Apple Vision 支援語言於端側辨識文字，飛航模式下仍可複製、匯出 TXT 與全文檢索。" }
+        ],
+        tierTitle: "免費版與一次買斷 Pro 差異",
+        tierFree: "<strong>免費版：</strong>無廣告、無浮水印單頁高畫質圖片匯出、單頁離線 OCR，以及每份最多 3 頁 PDF 匯出。",
+        tierPro: "<strong>Pro（一次性買斷，無自動續訂）：</strong>解鎖不限頁數 PDF 匯出、證件拼版（A4 / US Letter）、PDF 工具箱（目標體積壓縮、合併、拆分、密碼保護、手寫簽章）、批次 OCR 與 Face ID / Touch ID 文件隱私鎖。",
+        support: "幫助與技術支援",
+        privacy: "隱私權政策",
+        footerCopy: "© 2026 MatrixLoom (matrixloom.com) · CleanScan",
+        footerContact: '私密技術支援：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a>'
+      },
+      "zh-Hans": {
+        htmlLang: "zh-CN",
+        docTitle: "净扫（CleanScan）— 纯本地离线文档扫描与 PDF 工具箱",
+        badge: "100% 纯本地离线 · 零广告 · Pro 一次买断",
+        title: "净扫（CleanScan）",
+        subtitle: "面向 iPhone 与 iPad 的纯本地离线文档扫描与 PDF 工具箱。无需账号、无广告、不上传云端，所有扫描、去阴影、Apple Vision OCR 与 PDF 处理均在设备端完成。",
+        cta: "前往 App Store 下载",
+        ctaNote: "核心扫描免费 · 可选一次性 Pro 买断（无订阅）· 实际价格以所在地区 App Store 为准",
+        cards: [
+          { t: "去阴影与留红章保护", d: "通过端侧 Metal 光照均衡洗净灰底阴影，保留鲜红印章、蓝笔签字与小字清晰度。" },
+          { t: "US Letter 与 A4 证件拼版", d: "支持身份证、银行卡与护照按物理比例排布至 A4 或 US Letter 纸张，并可自定义斜纹用途水印。" },
+          { t: "目标体积 PDF 压缩与工具箱", d: "按十进制 MB 网页上传上限压缩 PDF；若仍超限将提示实际体积，支持放宽上限、拆分页面或按当前体积导出。同时支持合并、拆分、密码加密与手写签字。" },
+          { t: "端侧 Apple Vision 离线 OCR", d: "按 iOS 系统 Apple Vision 能力在设备本地完成离线文字识别，断网可用，支持复制、导出 TXT 与全文检索。" }
+        ],
+        tierTitle: "免费版与一次性 Pro 说明",
+        tierFree: "<strong>免费版：</strong>无广告、无水印单页高清图导出、单页离线 OCR，以及每份最多 3 页 PDF 导出。",
+        tierPro: "<strong>Pro（一次性买断，无订阅）：</strong>解锁不限页数 PDF 导出、证件拼版（A4 / US Letter）、PDF 工具箱（目标压缩、合并、拆分、密码保护、手写签字）、批量 OCR 与 Face ID / Touch ID 文档隐私锁。",
+        support: "帮助与技术支持",
+        privacy: "隐私政策",
+        footerCopy: "© 2026 MatrixLoom (matrixloom.com) · CleanScan",
+        footerContact: '私密支持邮箱：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a>'
+      }
+    };
+
+    function normalizeLang(raw) {
+      if (!raw) return null;
+      const l = raw.trim().toLowerCase().replace(/_/g, "-");
+      if (l === "zh-hant" || l.startsWith("zh-hant-") || l === "zh-tw" || l === "zh-hk" || l === "zh-mo") return "zh-Hant";
+      if (l === "zh-hans" || l.startsWith("zh-hans-") || l === "zh-cn" || l === "zh-sg" || l === "zh") return "zh-Hans";
+      if (l.startsWith("ja")) return "ja";
+      if (l.startsWith("ko")) return "ko";
+      if (l.startsWith("de")) return "de";
+      if (l.startsWith("fr")) return "fr";
+      if (l.startsWith("es")) return "es";
+      if (l.startsWith("en")) return "en";
+      return null;
+    }
+
+    function detectLang() {
+      const q = normalizeLang(new URLSearchParams(window.location.search).get("lang"));
+      if (q) return q;
+      const saved = normalizeLang(localStorage.getItem("cs_lang"));
+      if (saved) return saved;
+      const navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (const raw of navs) {
+        const hit = normalizeLang(raw);
+        if (hit) return hit;
+      }
+      return "en";
+    }
+
+    function applyLang(lang, updateUrl) {
+      const code = I18N[lang] ? lang : "en";
+      const t = I18N[code];
+      try { localStorage.setItem("cs_lang", code); } catch (_) {}
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.docTitle;
+      document.getElementById("badge").textContent = t.badge;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("cta").textContent = t.cta;
+      document.getElementById("ctaNote").textContent = t.ctaNote;
+      document.getElementById("cards").innerHTML = t.cards.map(c =>
+        `<div class="item"><strong>${c.t}</strong><span>${c.d}</span></div>`
+      ).join("");
+      document.getElementById("tierTitle").textContent = t.tierTitle;
+      document.getElementById("tierFree").innerHTML = t.tierFree;
+      document.getElementById("tierPro").innerHTML = t.tierPro;
+      document.getElementById("linkSupport").textContent = t.support;
+      document.getElementById("linkSupport").href = "./support.html?lang=" + encodeURIComponent(code);
+      document.getElementById("linkPrivacy").textContent = t.privacy;
+      document.getElementById("linkPrivacy").href = "./privacy.html?lang=" + encodeURIComponent(code);
+      document.getElementById("footerCopy").textContent = t.footerCopy;
+      document.getElementById("footerContact").innerHTML = t.footerContact;
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === code));
+      if (updateUrl && window.history && window.history.replaceState) {
+        const u = new URL(window.location.href);
+        u.searchParams.set("lang", code);
+        window.history.replaceState({}, "", u.toString());
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
+    });
+    applyLang(detectLang(), false);
+  </script>
 </body>
 </html>

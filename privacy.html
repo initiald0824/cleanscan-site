@@ -1,69 +1,355 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>净扫（CleanScan）隐私政策 / Privacy Policy</title>
+  <title>CleanScan Privacy Policy</title>
   <style>
-    :root { --bg: #f6f8fb; --card: #ffffff; --text: #182030; --muted: #5b667a; --accent: #1668ff; }
+    :root { --bg: #f6f8fb; --card: #ffffff; --text: #182030; --muted: #5b667a; --accent: #1668ff; --border: #e6ecf5; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    main { max-width: 780px; margin: 40px auto; padding: 36px 28px; background: var(--card); border-radius: 20px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06); }
-    h1 { font-size: 26px; margin: 0 0 8px; }
-    h2 { font-size: 18px; margin: 28px 0 10px; color: var(--accent); }
-    .badge { display: inline-block; background: #e8f7ee; color: #15803d; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 18px; }
-    .muted { color: var(--muted); font-size: 14px; }
-    hr { border: none; border-top: 1px solid #e5eaf2; margin: 32px 0; }
-    a { color: var(--accent); text-decoration: none; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; padding: 24px 16px 48px; }
+    main { max-width: 840px; margin: 0 auto; padding: 34px 28px; background: var(--card); border-radius: 22px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06); }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .back { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .back:hover { text-decoration: underline; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn { appearance: none; border: 1px solid #d7e0ee; background: #fff; color: var(--muted); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .badge { display: inline-block; background: #e8f7ee; color: #15803d; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    .muted { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+    h2 { font-size: 18px; margin: 24px 0 8px; color: var(--accent); }
+    p, li { font-size: 14.5px; color: var(--muted); }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    @media (max-width: 560px) { main { padding: 22px 18px; border-radius: 18px; } }
   </style>
 </head>
 <body>
   <main>
-    <div class="badge">100% 纯本地离线处理 · 零数据收集</div>
-    <h1>《净扫（CleanScan）》隐私政策</h1>
-    <p class="muted">生效日期：2026 年 12 月 · 开发者：MatrixLoom (matrixloom.com)</p>
+    <div class="topbar">
+      <a class="back" id="backLink" href="./index.html?lang=en">← Back to CleanScan</a>
+      <div class="lang-bar" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+        <button class="lang-btn" data-lang="de">Deutsch</button>
+        <button class="lang-btn" data-lang="fr">Français</button>
+        <button class="lang-btn" data-lang="es">Español</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+      </div>
+    </div>
 
-    <h2>1. 核心隐私承诺</h2>
-    <p>《净扫（CleanScan）》是一款 100% 纯本地运行的文档扫描与 PDF 工具应用。我们<strong>不设立任何后台业务服务器</strong>，<strong>不收集、不存储、不传输也不向任何第三方共享</strong>您的任何个人身份信息、扫描文档、证件照片、OCR 识别文本或使用行为日志。</p>
+    <div class="badge" id="badge">100% On-Device Processing · Data Not Collected</div>
+    <h1 id="title">CleanScan Privacy Policy</h1>
+    <p class="muted" id="meta">Effective Date: December 2026 · Developer: MatrixLoom (matrixloom.com)</p>
 
-    <h2>2. 端侧离线处理机制</h2>
-    <ul>
-      <li><strong>文档扫描与滤镜增强</strong>：基于 Apple VisionKit、CoreImage 与 Metal 在本机完成，图片仅保存于您设备的本地沙盒中。</li>
-      <li><strong>中英文 OCR 文字识别</strong>：完全调用 Apple Vision 端侧离线模型，断网同样可用，文字不上传云端。</li>
-      <li><strong>证件 1:1 拼版、防盗水印与 PDF 工具箱</strong>：所有合并、拆分、目标体积压缩、密码加密与手写电子签名均在本机完成。</li>
-      <li><strong>零广告与零第三方追踪</strong>：本应用未集成任何广告 SDK、行为统计 SDK 或跨 App 追踪框架。</li>
-    </ul>
+    <div id="content">
+      <h2>1. Zero Data Collection by Developer</h2>
+      <p>CleanScan operates without developer-run cloud servers. We do not collect, transmit, track, or sell your personal data, scanned documents, ID photos, OCR text, or usage analytics. The app contains no advertising or third-party tracking SDKs.</p>
 
-    <h2>3. 系统权限说明</h2>
-    <ul>
-      <li><strong>相机权限</strong>：仅用于实时拍摄纸质文档与证件。</li>
-      <li><strong>相册权限</strong>：仅用于导入您主动勾选的图片，或将您主动导出的无水印文件保存到系统相册。</li>
-      <li><strong>面容 ID / 触控 ID</strong>：仅在您开启文档隐私锁时由苹果系统本地验证，应用无法获取生物识别数据。</li>
-    </ul>
+      <h2>2. On-Device Processing, Storage &amp; Backups</h2>
+      <ul>
+        <li><strong>On-device processing:</strong> Edge detection (VisionKit), shadow cleanup and red-seal preservation (CoreImage &amp; Metal), offline OCR (Apple Vision), US Letter &amp; A4 ID layouts, watermarks, PDF compression/merge/split/encryption, and handwritten signatures run strictly offline on your device.</li>
+        <li><strong>Local storage:</strong> Scanned images, metadata, and OCR search indexes are stored in the app's local sandbox with iOS file protection.</li>
+        <li><strong>Device backups &amp; sharing:</strong> Depending on your iOS backup settings, user files in the app sandbox may be included in your personal system backups; regenerable thumbnails are excluded. Exported files leave the app only when you explicitly share or save them.</li>
+        <li><strong>Deletion &amp; reinstalling:</strong> Deleting a document removes its local files; uninstalling CleanScan removes all local app data. Restoring a Pro purchase restores only your StoreKit entitlement, not deleted local documents.</li>
+      </ul>
 
-    <h2>4. 应用内购买（StoreKit 2）</h2>
-    <p>Pro 终身买断交易完全由 Apple App Store 通过 StoreKit 2 结算与验证，本应用不触碰您的银行卡、Apple ID 密码或账单信息。</p>
+      <h2>3. System Permissions</h2>
+      <ul>
+        <li><strong>Camera:</strong> Used only when you scan paper documents or IDs.</li>
+        <li><strong>Photos:</strong> Used only to import images you select or save scans when you explicitly choose Save to Photos.</li>
+        <li><strong>Face ID / Touch ID:</strong> Verified locally by Apple LocalAuthentication when locking or unlocking documents; CleanScan never accesses biometric templates.</li>
+      </ul>
 
-    <h2>5. 联系我们</h2>
-    <p>如对本隐私政策有任何疑问，请通过邮件联系：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a></p>
+      <h2>4. In-App Purchases (StoreKit 2)</h2>
+      <p>One-time Pro purchases and restorations are processed exclusively by Apple via StoreKit 2. MatrixLoom never sees your payment credentials or Apple Account password.</p>
 
-    <hr />
+      <h2>5. Contact &amp; Support Emails</h2>
+      <p>Questions about privacy? Email <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>. We use support emails only to reply to your request. <strong>Never attach real ID cards, passports, or confidential documents when emailing support.</strong></p>
+    </div>
 
-    <div class="badge">100% On-Device Offline · Zero Data Collected</div>
-    <h1>CleanScan Privacy Policy</h1>
-    <p class="muted">Effective Date: December 2026 · Developer: MatrixLoom (matrixloom.com)</p>
-
-    <h2>1. Zero Data Collection</h2>
-    <p>CleanScan operates 100% locally on your Apple device. We operate no cloud servers for user files and collect, transmit, store, or share <strong>zero personal data</strong>, scanned documents, ID photos, OCR text, or analytics.</p>
-
-    <h2>2. On-Device Processing Only</h2>
-    <p>Edge detection (VisionKit), shadow removal and red-stamp preservation (CoreImage &amp; Metal), offline OCR (Apple Vision), 1:1 ID card collage, anti-theft watermarks, PDF compression/merge/split/encryption, and handwritten signatures are performed strictly offline on your device.</p>
-
-    <h2>3. In-App Purchases</h2>
-    <p>Lifetime Pro purchases are processed exclusively by Apple via StoreKit 2. We never receive your payment credentials or billing details.</p>
-
-    <h2>4. Contact</h2>
-    <p>Questions? Contact us at <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>.</p>
+    <footer>
+      <span><a id="supportLink" href="./support.html?lang=en">Help &amp; Support</a> · <a id="storeLink" href="https://apps.apple.com/app/id6843880850" target="_blank" rel="noopener">App Store</a></span>
+      <span>© 2026 MatrixLoom · <a href="mailto:support@matrixloom.com">support@matrixloom.com</a></span>
+    </footer>
   </main>
+
+  <script>
+    const I18N = {
+      "en": {
+        htmlLang: "en",
+        docTitle: "CleanScan Privacy Policy",
+        back: "← Back to CleanScan",
+        badge: "100% On-Device Processing · Data Not Collected",
+        title: "CleanScan Privacy Policy",
+        meta: "Effective Date: December 2026 · Developer: MatrixLoom (matrixloom.com)",
+        support: "Help & Support",
+        store: "App Store",
+        sections: [
+          { h: "1. Zero Data Collection by Developer", p: "CleanScan operates without developer-run cloud servers. We do not collect, transmit, track, or sell your personal data, scanned documents, ID photos, OCR text, or usage analytics. The app contains no advertising or third-party tracking SDKs." },
+          { h: "2. On-Device Processing, Storage & Backups", ul: [
+            "<strong>On-device processing:</strong> Edge detection (VisionKit), shadow cleanup and red-seal preservation (CoreImage & Metal), offline OCR (Apple Vision), US Letter & A4 ID layouts, watermarks, PDF compression/merge/split/encryption, and handwritten signatures run strictly offline on your device.",
+            "<strong>Local storage:</strong> Scanned images, metadata, and OCR search indexes are stored in the app's local sandbox with iOS file protection.",
+            "<strong>Device backups & sharing:</strong> Depending on your iOS backup settings, user files in the app sandbox may be included in your personal system backups; regenerable thumbnails are excluded. Exported files leave the app only when you explicitly share or save them.",
+            "<strong>Deletion & reinstalling:</strong> Deleting a document removes its local files; uninstalling CleanScan removes all local app data. Restoring a Pro purchase restores only your StoreKit entitlement, not deleted local documents."
+          ]},
+          { h: "3. System Permissions", ul: [
+            "<strong>Camera:</strong> Used only when you scan paper documents or IDs.",
+            "<strong>Photos:</strong> Used only to import images you select or save scans when you explicitly choose Save to Photos.",
+            "<strong>Face ID / Touch ID:</strong> Verified locally by Apple LocalAuthentication when locking or unlocking documents; CleanScan never accesses biometric templates."
+          ]},
+          { h: "4. In-App Purchases (StoreKit 2)", p: "One-time Pro purchases and restorations are processed exclusively by Apple via StoreKit 2. MatrixLoom never sees your payment credentials or Apple Account password." },
+          { h: "5. Contact & Support Emails", p: 'Questions about privacy? Email <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>. We use support emails only to reply to your request. <strong>Never attach real ID cards, passports, or confidential documents when emailing support.</strong>' }
+        ]
+      },
+      "ja": {
+        htmlLang: "ja",
+        docTitle: "CleanScan プライバシーポリシー",
+        back: "← CleanScan トップへ戻る",
+        badge: "100% 端末内処理 · 開発者によるデータ収集なし",
+        title: "CleanScan プライバシーポリシー",
+        meta: "発効日：2026年12月 · 開発者：MatrixLoom (matrixloom.com)",
+        support: "サポート・FAQ",
+        store: "App Store",
+        sections: [
+          { h: "1. 個人データを収集しません", p: "CleanScanは開発者サーバーを使用せず、個人情報・スキャン書類・身分証画像・OCRテキスト・利用統計を収集、送信、追跡、販売しません。広告や外部解析SDKも含まれていません。" },
+          { h: "2. 端末内処理・保存・バックアップ", ul: [
+            "<strong>完全オフライン処理：</strong>書類スキャン（VisionKit）、影除去・朱印保護（CoreImage / Metal）、オフラインOCR（Apple Vision）、A4 / US Letter身分証レイアウト、PDF圧縮・結合・分割・暗号化・署名はすべて端末内で実行されます。",
+            "<strong>ローカル保存：</strong>スキャン画像とOCR検索インデックスはiOSファイル保護が適用されたアプリ内サンドボックスに保存されます。",
+            "<strong>端末バックアップと共有：</strong>iOSバックアップ設定によっては個人バックアップに含まれる場合があります（再生成可能なサムネイルは除外）。書き出しファイルはお客様が明示的に共有・保存した場合のみアプリ外へ渡されます。",
+            "<strong>削除と再インストール：</strong>書類削除またはアプリ削除によりローカルデータは消去されます。Pro復元は購入権利のみを復元し、削除済み書類は復元されません。"
+          ]},
+          { h: "3. システム権限", ul: [
+            "<strong>カメラ：</strong>紙の書類や身分証を撮影する際のみ使用します。",
+            "<strong>写真：</strong>選択した画像の読み込み、または明示的に写真へ保存する際のみ使用します。",
+            "<strong>Face ID / Touch ID：</strong>書類ロックの認証はAppleのLocalAuthenticationがローカルで処理し、アプリが生体情報へアクセスすることはありません。"
+          ]},
+          { h: "4. App内課金（StoreKit 2）", p: "買い切りProの購入および復元はApple StoreKit 2が直接処理します。開発者が決済情報やApple Accountパスワードを取得することはありません。" },
+          { h: "5. お問い合わせ", p: 'プライバシーに関するご質問は <a href="mailto:support@matrixloom.com">support@matrixloom.com</a> までご連絡ください。<strong>本物の身分証・パスポート・機密書類はメールに添付しないでください。</strong>' }
+        ]
+      },
+      "ko": {
+        htmlLang: "ko",
+        docTitle: "CleanScan 개인정보 처리방침",
+        back: "← CleanScan 홈으로",
+        badge: "100% 기기 내 처리 · 데이터 비수집",
+        title: "CleanScan 개인정보 처리방침",
+        meta: "시행일: 2026년 12월 · 개발사: MatrixLoom (matrixloom.com)",
+        support: "고객지원 및 FAQ",
+        store: "App Store",
+        sections: [
+          { h: "1. 개인정보 비수집 원칙", p: "CleanScan은 개발자 클라우드 서버를 운영하지 않으며, 개인정보·스캔 문서·신분증 사진·OCR 텍스트·사용 통계를 수집, 전송, 추적 또는 판매하지 않습니다. 광고나 외부 추적 SDK도 포함하지 않습니다." },
+          { h: "2. 기기 내 처리, 저장 및 백업", ul: [
+            "<strong>기기 내 오프라인 처리:</strong> 문서 스캔(VisionKit), 그림자 제거 및 도장 보호(CoreImage & Metal), 오프라인 OCR(Apple Vision), A4/US Letter 신분증 배치, PDF 압축·병합·분할·암호화 및 서명은 모두 기기에서 오프라인으로 실행됩니다.",
+            "<strong>로컬 저장:</strong> 스캔 이미지와 OCR 검색 색인은 iOS 파일 보호가 적용된 앱 로컬 샌드박스에 저장됩니다.",
+            "<strong>기기 백업 및 공유:</strong> 사용자의 iOS 백업 설정에 따라 샌드박스 파일이 개인 기기 백업에 포함될 수 있으며(재생성 가능한 썸네일 제외), 사용자가 직접 공유하거나 저장할 때만 외부로 전달됩니다.",
+            "<strong>삭제 및 재설치:</strong> 문서를 삭제하거나 앱을 제거하면 로컬 데이터가 삭제됩니다. Pro 구매 복원은 기능 권한만 복원하며 삭제된 문서를 복구하지 않습니다."
+          ]},
+          { h: "3. 시스템 권한 안내", ul: [
+            "<strong>카메라:</strong> 문서나 신분증을 스캔할 때만 사용됩니다.",
+            "<strong>사진:</strong> 사용자가 선택한 이미지를 가져오거나 명시적으로 사진에 저장할 때만 사용됩니다.",
+            "<strong>Face ID / Touch ID:</strong> 문서 잠금 시 Apple LocalAuthentication이 로컬에서 검증하며, 앱은 생체 정보에 접근하지 않습니다."
+          ]},
+          { h: "4. 인앱 결제 (StoreKit 2)", p: "일회성 Pro 구매 및 복원은 Apple StoreKit 2에서 직접 처리됩니다. MatrixLoom은 결제 카드나 Apple 계정 비밀번호를 열람하지 않습니다." },
+          { h: "5. 문의처", p: '개인정보 관련 문의는 <a href="mailto:support@matrixloom.com">support@matrixloom.com</a> 으로 연락해 주세요. <strong>지원 이메일에 실제 신분증, 여권 또는 기밀 문서를 첨부하지 마세요.</strong>' }
+        ]
+      },
+      "de": {
+        htmlLang: "de",
+        docTitle: "CleanScan Datenschutzerklärung",
+        back: "← Zurück zu CleanScan",
+        badge: "100 % lokale Verarbeitung · Keine Datenerhebung",
+        title: "CleanScan Datenschutzerklärung",
+        meta: "Stand: Dezember 2026 · Entwickler: MatrixLoom (matrixloom.com)",
+        support: "Hilfe & Support",
+        store: "App Store",
+        sections: [
+          { h: "1. Keine Datenerhebung durch den Entwickler", p: "CleanScan betreibt keine eigenen Cloud-Server. Wir erheben, übertragen, verfolgen oder verkaufen weder personenbezogene Daten noch gescannte Dokumente, Ausweisfotos, OCR-Texte oder Nutzungsstatistiken. Es sind keine Werbe- oder Tracking-SDKs enthalten." },
+          { h: "2. Lokale Verarbeitung, Speicherung & Backups", ul: [
+            "<strong>Lokale Verarbeitung:</strong> Kantenerkennung (VisionKit), Schattenentfernung & Stempelschutz (CoreImage & Metal), Offline-OCR (Apple Vision), A4-/US-Letter-Ausweislayouts, PDF-Komprimierung, Zusammenführen, Teilen, Verschlüsseln und Signieren erfolgen ausschließlich lokal auf Ihrem Gerät.",
+            "<strong>Lokaler Speicher:</strong> Scans, Metadaten und OCR-Indizes liegen geschützt in der lokalen App-Sandbox.",
+            "<strong>Geräte-Backups & Teilen:</strong> Je nach Ihren iOS-Backup-Einstellungen können Dateien in Ihren persönlichen System-Backups enthalten sein (neu erzeugbare Vorschaubilder sind ausgeschlossen). Exportierte Dateien verlassen die App nur auf Ihren ausdrücklichen Befehl.",
+            "<strong>Löschen & Neuinstallation:</strong> Das Löschen von Dokumenten oder der App entfernt lokale Daten dauerhaft. „Käufe wiederherstellen“ stellt nur Ihre Pro-Berechtigung wieder her, keine gelöschten Dokumente."
+          ]},
+          { h: "3. Systemberechtigungen", ul: [
+            "<strong>Kamera:</strong> Nur zum Scannen von Papierdokumenten oder Ausweisen.",
+            "<strong>Fotos:</strong> Nur zum Importieren ausgewählter Bilder oder zum expliziten Speichern in Fotos.",
+            "<strong>Face ID / Touch ID:</strong> Lokal über Apple LocalAuthentication geprüft; CleanScan erhält niemals biometrische Daten."
+          ]},
+          { h: "4. In-App-Käufe (StoreKit 2)", p: "Einmalige Pro-Käufe und Wiederherstellungen werden ausschließlich über Apple StoreKit 2 abgewickelt. Wir erhalten keinen Zugriff auf Zahlungsdaten." },
+          { h: "5. Kontakt", p: 'Fragen zum Datenschutz? Schreiben Sie an <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>. <strong>Senden Sie niemals echte Ausweise, Pässe oder vertrauliche Dokumente per E-Mail.</strong>' }
+        ]
+      },
+      "fr": {
+        htmlLang: "fr",
+        docTitle: "CleanScan Politique de confidentialité",
+        back: "← Retour à CleanScan",
+        badge: "100 % traitement local · Aucune collecte de données",
+        title: "CleanScan Politique de confidentialité",
+        meta: "Date d'effet : décembre 2026 · Développeur : MatrixLoom (matrixloom.com)",
+        support: "Aide & Support",
+        store: "App Store",
+        sections: [
+          { h: "1. Aucune collecte par le développeur", p: "CleanScan fonctionne sans serveur cloud exploité par le développeur. Nous ne collectons, ne transmettons, ne suivons et ne vendons aucune donnée personnelle, aucun document numérisé, aucune pièce d'identité, aucun texte OCR ni aucune statistique d'usage." },
+          { h: "2. Traitement local, stockage et sauvegardes", ul: [
+            "<strong>Traitement hors ligne :</strong> Numérisation (VisionKit), nettoyage d'ombres et protection des tampons (CoreImage & Metal), OCR hors ligne (Apple Vision), mises en page A4/US Letter, compression/fusion/découpage/chiffrement PDF et signatures s'exécutent uniquement sur votre appareil.",
+            "<strong>Stockage local :</strong> Les images et index OCR sont conservés dans le bac à sable local avec la protection des fichiers iOS.",
+            "<strong>Sauvegardes et partage :</strong> Selon vos réglages iOS, les fichiers locaux peuvent figurer dans vos sauvegardes système personnelles (les vignettes régénérables sont exclues). Les fichiers exportés ne quittent l'app que lorsque vous les partagez ou enregistrez.",
+            "<strong>Suppression :</strong> Supprimer un document ou l'application efface les données locales. Restaurer l'achat Pro rétablit uniquement votre licence StoreKit."
+          ]},
+          { h: "3. Autorisations système", ul: [
+            "<strong>Appareil photo :</strong> Utilisé uniquement pour numériser des documents.",
+            "<strong>Photos :</strong> Utilisé uniquement pour importer les images choisies ou enregistrer un scan sur votre demande.",
+            "<strong>Face ID / Touch ID :</strong> Vérifié localement par Apple LocalAuthentication ; CleanScan n'accède jamais aux données biométriques."
+          ]},
+          { h: "4. Achats intégrés (StoreKit 2)", p: "Les achats uniques Pro sont traités exclusivement par Apple via StoreKit 2. MatrixLoom n'a jamais accès à vos informations bancaires." },
+          { h: "5. Contact", p: 'Des questions ? Écrivez à <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>. <strong>Ne joignez jamais de vraies pièces d\'identité ou contrats confidentiels par e-mail.</strong>' }
+        ]
+      },
+      "es": {
+        htmlLang: "es",
+        docTitle: "CleanScan Política de privacidad",
+        back: "← Volver a CleanScan",
+        badge: "100 % en el dispositivo · Sin recopilación de datos",
+        title: "CleanScan Política de privacidad",
+        meta: "Fecha de vigencia: diciembre de 2026 · Desarrollador: MatrixLoom (matrixloom.com)",
+        support: "Ayuda y soporte",
+        store: "App Store",
+        sections: [
+          { h: "1. Cero recopilación de datos por el desarrollador", p: "CleanScan funciona sin servidores en la nube del desarrollador. No recopilamos, enviamos, rastreamos ni vendemos datos personales, documentos escaneados, identificaciones, texto OCR ni analíticas de uso. No incluye SDKs de anuncios ni rastreo." },
+          { h: "2. Procesamiento local, almacenamiento y copias", ul: [
+            "<strong>Procesamiento en el dispositivo:</strong> Detección de bordes (VisionKit), limpieza de sombras y sellos (CoreImage y Metal), OCR sin conexión (Apple Vision), diseños US Letter y A4, compresión/unión/división/cifrado PDF y firmas se ejecutan localmente sin conexión.",
+            "<strong>Almacenamiento local:</strong> Los escaneos e índices OCR se guardan en el espacio local protegido de la app en iOS.",
+            "<strong>Copias de seguridad y compartir:</strong> Según tus ajustes de copia de iOS, los archivos del espacio local pueden incluirse en tus copias personales del sistema (las miniaturas regenerables se excluyen). Los archivos exportados solo salen al compartirlos o guardarlos explícitamente.",
+            "<strong>Eliminación:</strong> Borrar documentos o desinstalar la app elimina los datos locales. Restaurar Pro solo restaura tu derecho de StoreKit, no documentos borrados."
+          ]},
+          { h: "3. Permisos del sistema", ul: [
+            "<strong>Cámara:</strong> Solo para escanear documentos o identificaciones.",
+            "<strong>Fotos:</strong> Solo para importar imágenes seleccionadas o guardar escaneos cuando lo solicites.",
+            "<strong>Face ID / Touch ID:</strong> Verificado localmente por Apple LocalAuthentication; CleanScan nunca accede a datos biométricos."
+          ]},
+          { h: "4. Compras dentro de la app (StoreKit 2)", p: "Las compras únicas Pro y restauraciones son procesadas exclusivamente por Apple mediante StoreKit 2. MatrixLoom nunca recibe datos de pago." },
+          { h: "5. Contacto", p: '¿Preguntas sobre privacidad? Escribe a <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>. <strong>Nunca adjuntes identificaciones reales, pasaportes ni documentos confidenciales.</strong>' }
+        ]
+      },
+      "zh-Hant": {
+        htmlLang: "zh-Hant",
+        docTitle: "淨掃（CleanScan）隱私權政策",
+        back: "← 返回淨掃首頁",
+        badge: "100% 端側本機處理 · 開發者零資料蒐集",
+        title: "淨掃（CleanScan）隱私權政策",
+        meta: "生效日期：2026 年 12 月 · 開發者：MatrixLoom (matrixloom.com)",
+        support: "幫助與技術支援",
+        store: "App Store",
+        sections: [
+          { h: "1. 開發者零資料蒐集", p: "淨掃（CleanScan）不設立任何開發者後端伺服器，不蒐集、不上傳、不追蹤亦不向第三方共享您的個人資訊、掃描文件、證件照片、OCR 文字或行為紀錄，且不含任何廣告或第三方統計 SDK。" },
+          { h: "2. 端側處理、本機儲存與備份說明", ul: [
+            "<strong>100% 離線處理：</strong>文件裁邊（VisionKit）、去陰影與留紅章（CoreImage 與 Metal）、離線 OCR（Apple Vision）、A4 / US Letter 證件拼版、PDF 壓縮／合併／拆分／加密與手寫簽章均於裝置端完成。",
+            "<strong>本機沙盒儲存：</strong>掃描檔案與 OCR 索引存放於啟用 iOS 檔案保護的本機沙盒內。",
+            "<strong>系統備份與主動分享：</strong>視您自行設定之 iOS 裝置備份而定，沙盒內檔案可能隨個人裝置備份保存（可再生縮圖已排除備份）；匯出檔案僅於您主動分享或儲存時離開本應用。",
+            "<strong>刪除與重裝：</strong>刪除文件或解除安裝會移除本機資料；恢復 Pro 僅恢復內購功能權益，不會復原已刪除文件。"
+          ]},
+          { h: "3. 系統權限說明", ul: [
+            "<strong>相機權限：</strong>僅用於拍攝紙本文件與證件。",
+            "<strong>相簿權限：</strong>僅用於匯入您選取的圖片，或在您明確點選儲存至相簿時寫入。",
+            "<strong>Face ID / Touch ID：</strong>僅由 Apple LocalAuthentication 本機驗證，應用無法取得生物辨識資料。"
+          ]},
+          { h: "4. App 內購買（StoreKit 2）", p: "Pro 一次性買斷與恢復由 Apple App Store 透過 StoreKit 2 直接處理，開發者無法存取付款憑證或帳單資訊。" },
+          { h: "5. 聯絡我們", p: '如有任何隱私疑問，請寄信至 <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>。<strong>切勿於客服郵件中夾帶真實身分證、護照或機密合約原件。</strong>' }
+        ]
+      },
+      "zh-Hans": {
+        htmlLang: "zh-CN",
+        docTitle: "净扫（CleanScan）隐私政策",
+        back: "← 返回净扫首页",
+        badge: "100% 端侧本地处理 · 开发者不收集数据",
+        title: "净扫（CleanScan）隐私政策",
+        meta: "生效日期：2026 年 12 月 · 开发者：MatrixLoom (matrixloom.com)",
+        support: "帮助与技术支持",
+        store: "App Store",
+        sections: [
+          { h: "1. 开发者零数据收集", p: "《净扫（CleanScan）》不设立任何开发者后台业务服务器，不收集、不上传、不追踪也不向第三方共享您的个人信息、扫描文档、证件照片、OCR 文本或使用日志。本应用未集成任何广告或第三方统计 SDK。" },
+          { h: "2. 端侧处理、本地存储与备份说明", ul: [
+            "<strong>100% 端侧离线处理：</strong>自动裁边（VisionKit）、去阴影与留红章（CoreImage 与 Metal）、离线 OCR（Apple Vision）、A4 / US Letter 证件拼版、防盗水印、PDF 压缩/合并/拆分/加密与手写签字均在设备端离线完成。",
+            "<strong>本机沙盒存储：</strong>扫描图像、元数据与 OCR 索引存储于启用 iOS 系统文件保护的应用本地沙盒中。",
+            "<strong>设备备份与主动分享：</strong>取决于您的 iOS 系统备份设置，用户原件可能随您本人的系统备份保存（可再生缩略图已标记排除备份）；导出文件仅在您主动分享或保存时离开应用。",
+            "<strong>删除与重装：</strong>删除文档或卸载应用将移除本机应用数据。恢复 Pro 购买仅恢复内购权益，不会恢复已删除的本地文档。"
+          ]},
+          { h: "3. 系统权限说明", ul: [
+            "<strong>相机权限：</strong>仅用于拍摄纸质文档与证件。",
+            "<strong>相册权限：</strong>仅用于读取您主动选择的照片，或在您明确点击保存到相册时写入图片。",
+            "<strong>面容 ID / 触控 ID：</strong>由苹果系统 LocalAuthentication 本地验证，应用无法获取任何生物识别原始信息。"
+          ]},
+          { h: "4. 应用内购买（StoreKit 2）", p: "Pro 一次性购买与恢复均由 Apple App Store 通过 StoreKit 2 直接处理，应用不接触您的支付凭证或账单信息。" },
+          { h: "5. 联系我们", p: '如对本隐私政策有任何疑问，请发送邮件至 <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>。<strong>切勿在支持邮件中发送真实的身份证、护照或涉密合同原件。</strong>' }
+        ]
+      }
+    };
+
+    function normalizeLang(raw) {
+      if (!raw) return null;
+      const l = raw.trim().toLowerCase().replace(/_/g, "-");
+      if (l === "zh-hant" || l.startsWith("zh-hant-") || l === "zh-tw" || l === "zh-hk" || l === "zh-mo") return "zh-Hant";
+      if (l === "zh-hans" || l.startsWith("zh-hans-") || l === "zh-cn" || l === "zh-sg" || l === "zh") return "zh-Hans";
+      if (l.startsWith("ja")) return "ja";
+      if (l.startsWith("ko")) return "ko";
+      if (l.startsWith("de")) return "de";
+      if (l.startsWith("fr")) return "fr";
+      if (l.startsWith("es")) return "es";
+      if (l.startsWith("en")) return "en";
+      return null;
+    }
+
+    function detectLang() {
+      const q = normalizeLang(new URLSearchParams(window.location.search).get("lang"));
+      if (q) return q;
+      const saved = normalizeLang(localStorage.getItem("cs_lang"));
+      if (saved) return saved;
+      const navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (const raw of navs) {
+        const hit = normalizeLang(raw);
+        if (hit) return hit;
+      }
+      return "en";
+    }
+
+    function applyLang(lang, updateUrl) {
+      const code = I18N[lang] ? lang : "en";
+      const t = I18N[code];
+      try { localStorage.setItem("cs_lang", code); } catch (_) {}
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.docTitle;
+      document.getElementById("backLink").textContent = t.back;
+      document.getElementById("backLink").href = "./index.html?lang=" + encodeURIComponent(code);
+      document.getElementById("badge").textContent = t.badge;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("meta").textContent = t.meta;
+      document.getElementById("content").innerHTML = t.sections.map(s => {
+        let html = `<h2>${s.h}</h2>`;
+        if (s.p) html += `<p>${s.p}</p>`;
+        if (s.ul) html += `<ul>${s.ul.map(li => `<li>${li}</li>`).join("")}</ul>`;
+        return html;
+      }).join("");
+      document.getElementById("supportLink").textContent = t.support;
+      document.getElementById("supportLink").href = "./support.html?lang=" + encodeURIComponent(code);
+      document.getElementById("storeLink").textContent = t.store;
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === code));
+      if (updateUrl && window.history && window.history.replaceState) {
+        const u = new URL(window.location.href);
+        u.searchParams.set("lang", code);
+        window.history.replaceState({}, "", u.toString());
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
+    });
+    applyLang(detectLang(), false);
+  </script>
 </body>
 </html>
